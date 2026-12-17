@@ -1,12 +1,25 @@
-import Image from "next/image";
+import Hero from "./components/Hero";
+import WorkoutCard from "./components/WorkoutCard";
 
-export default function Home() {
+export default async function Home() {
+  const res = await fetch("https://api.abcz.workers.dev/api/fitlog");
+  const workouts = await res.json();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        
-        <h2>hello next.js</h2>
-      </main>
-    </div>
+    <main className="min-h-screen bg-[#0a0a0a] text-white">
+      <Hero />
+      <section id="library" className="px-6 py-16 md:px-12">
+        <h2 className="text-3xl font-bold">THE LIBRARY</h2>
+        <p className="mb-8 text-zinc-400">
+          Twelve lifts covering every major muscle group.
+        </p>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {workouts.map((w) => (
+            <WorkoutCard key={w.id} workout={w} />
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
