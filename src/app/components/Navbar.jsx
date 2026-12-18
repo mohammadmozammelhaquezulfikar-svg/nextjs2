@@ -3,9 +3,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { usePlan } from "../context/PlanContext";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { plan, saved } = usePlan();
 
   const linkClass = (path) =>
     pathname === path
@@ -33,13 +35,13 @@ export default function Navbar() {
           href="/my-plan"
           className="rounded-full bg-[#ccff00] px-3 py-1 text-sm font-semibold text-black"
         >
-          Plan 0
+          Plan {plan.length}
         </Link>
         <Link
           href="/my-plan"
           className="rounded-full border border-white px-3 py-1 text-sm"
         >
-          Saved 0
+          Saved {saved.length}
         </Link>
       </div>
     </nav>
