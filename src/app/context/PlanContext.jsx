@@ -7,6 +7,7 @@ const PlanContext = createContext();
 export function PlanProvider({ children }) {
   const [plan, setPlan] = useState([]);
   const [saved, setSaved] = useState([]);
+  const [doneIds, setDoneIds] = useState([]);
 
   const addToPlan = (workout) => {
     setPlan((prev) => [...prev, workout]);
@@ -16,8 +17,32 @@ export function PlanProvider({ children }) {
     setSaved((prev) => [...prev, workout]);
   };
 
+  const removeFromPlan = (id) => {
+    setPlan((prev) => prev.filter((w) => w.id !== id));
+    setDoneIds((prev) => prev.filter((doneId) => doneId !== id));
+  };
+
+  const removeFromSaved = (id) => {
+    setSaved((prev) => prev.filter((w) => w.id !== id));
+  };
+
+  const markDone = (id) => {
+    setDoneIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  };
+
   return (
-    <PlanContext.Provider value={{ plan, saved, addToPlan, addToSaved }}>
+    <PlanContext.Provider
+      value={{
+        plan,
+        saved,
+        doneIds,
+        addToPlan,
+        addToSaved,
+        removeFromPlan,
+        removeFromSaved,
+        markDone,
+      }}
+    >
       {children}
     </PlanContext.Provider>
   );

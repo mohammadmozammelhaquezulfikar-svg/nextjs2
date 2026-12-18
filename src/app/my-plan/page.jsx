@@ -2,14 +2,36 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Clock, Flame, Star } from "lucide-react";
+import { Clock, Flame, Star, Check, X } from "lucide-react";
+import toast from "react-hot-toast";
 import { usePlan } from "../context/PlanContext";
 
 export default function MyPlanPage() {
-  const { plan, saved } = usePlan();
+  const {
+    plan,
+    saved,
+    doneIds,
+    removeFromPlan,
+    removeFromSaved,
+    markDone,
+  } = usePlan();
   const [tab, setTab] = useState("plan");
 
   const list = tab === "plan" ? plan : saved;
+
+  const handleRemove = (w) => {
+    if (tab === "plan") {
+      removeFromPlan(w.id);
+    } else {
+      removeFromSaved(w.id);
+    }
+    toast.success("Removed from list");
+  };
+
+  const handleDone = (w) => {
+    markDone(w.id);
+    toast.success("Marked as done");
+  };
 
   const totalMinutes = plan.reduce((sum, w) => sum + w.duration, 0);
   const totalCalories = plan.reduce((sum, w) => sum + w.caloriesBurned, 0);
@@ -102,12 +124,33 @@ export default function MyPlanPage() {
                 </div>
               </div>
 
-              <Link
-                href={`/workout/${w.id}`}
-                className="rounded-md border border-white px-4 py-2 text-center text-sm font-semibold"
-              >
-                View Details
-              </Link>
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  href={`/workout/${w.id}`}
+                  className="rounded-md border border-white px-4 py-2 text-center text-sm font-semibold"
+                >
+                  View Details
+                </Link>
+
+                {tab === "plan" && (
+                  <button
+                    onClick={() => handleDone(w)}
+                    disabled={doneIds.includes(w.id)}
+                    className="inline-flex items-center gap-1 rounded-md bg-[#ccff00] px-4 py-2 text-sm font-semibold text-black disabled:opacity-50"
+                  >
+                    <Check size={16} />
+                    {doneIds.includes(w.id) ? "Done" : "Mark as Done"}
+                  </button>
+                )}
+
+                <button
+                  onClick={() => handleRemove(w)}
+                  className="rounded-md border border-zinc-600 p-2"
+                  aria-label="Remove"
+                >
+                  <X size={18} />
+                </button>
+              </div>
             </div>
           ))}
         </div>
