@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { PlanProvider } from "./context/PlanContext";
@@ -28,7 +29,9 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col">
         <PlanProvider>
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
           {children}
           <Footer />
           <Toaster />
